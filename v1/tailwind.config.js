@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+	// dark: follows the Manager App (App SDK 2.6 sets data-mode="dark" on <html>), not the OS
+	darkMode: ['class', '[data-mode="dark"]'],
 	content: [
 		'./src/pages/**/*.{js,ts,jsx,tsx,mdx}',
 		'./src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -21,6 +23,10 @@ module.exports = {
 				'line-2': '#691AD8',
 				'line-3': '#BC99EE',
 				'line-4': '#111827',
+				// Plenum 2.8's primary (its CSS variable): blue, and lighter in dark mode for text
+				primary: {
+					600: 'rgb(var(--primary-600) / <alpha-value>)',
+				},
 			},
 		},
 		backgroundImage: {

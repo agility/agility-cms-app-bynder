@@ -1,6 +1,5 @@
 import React from "react";
-import { Button, ButtonDropDown } from "@agility/plenum-ui";
-import { IconChevronDown } from "@tabler/icons-react";
+import { Button, ButtonDropdown } from "@agility/plenum-ui";
 
 interface Props {
   fieldConfig: {
@@ -23,25 +22,23 @@ const FieldHeader = ({
       {fieldConfig.readOnly !== true && (
         <div className="top-buttons">
           {attachment ? (
-            <ButtonDropDown
+            <ButtonDropdown
+              placement="bottom-end"
               button={{
                 icon: "ViewGridIcon",
                 label: "Browse",
                 size: "sm",
                 onClick: () => handleSelect(),
-                type: "alternative",
+                actionType: "alternative",
               }}
               dropDown={{
-                IconElement: () => (
-                  <IconChevronDown
-                    className="h-5 w-5 text-purple-600"
-                    stroke={2}
-                  />
-                ),
+                id: "bynder-attachment-actions",
+                label: "Attachment actions",
                 items: [
                   [
                     {
-                      icon: "TrashIcon",
+                      key: "remove",
+                      icon: { icon: "TrashIcon" },
                       label: "Remove",
                       isEmphasized: true,
                       onClick: () => handleRemove(),
@@ -56,7 +53,7 @@ const FieldHeader = ({
               label="Browse"
               size="sm"
               onClick={() => handleSelect()}
-              type="secondary"
+              actionType="secondary"
             />
           )}
         </div>

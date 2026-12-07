@@ -70,10 +70,6 @@ export default function BynderVideoField() {
           <div className="mt-2 flex w-full flex-row flex-wrap rounded border border-gray-300 bg-white">
             <div
               className={`relative flex h-[270px] xs:w-full sm:w-[275px]`}
-              style={{
-                background:
-                  "repeating-conic-gradient(#D9D9D9 0% 25%, transparent 0% 50%) 50% / 20px 20px",
-              }}
             >
               <video
                 controls
@@ -81,7 +77,7 @@ export default function BynderVideoField() {
                   attachment?.derivatives?.thumbnail ||
                   attachment?.files?.thumbnail?.url
                 }
-                className="border-[3px] transition-all border-gray-300  focus-within:border-purple-600 hover:border-purple-600 w-full"
+                className="border-[3px] transition-all border-gray-300  focus-within:border-primary-600 hover:border-primary-600 w-full"
               >
                 <source src={attachment?.previewUrls?.[0]} type="video/mp4" />
               </video>
@@ -108,7 +104,7 @@ export default function BynderVideoField() {
               ),
               buttonComponent: (
                 <Button
-                  type="alternative"
+                  actionType="alternative"
                   onClick={() => selectImage()}
                   label="Browse"
                 />

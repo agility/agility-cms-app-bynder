@@ -2,20 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-}
+/* The page and text colours come from Plenum 2.8, which follows the Manager App's light and dark mode
+   (App SDK 2.6 puts data-mode="dark" on <html>). The old block keyed to the OS colour scheme turned the text white
+   whenever the computer was in dark mode, even with the Manager App light. */
