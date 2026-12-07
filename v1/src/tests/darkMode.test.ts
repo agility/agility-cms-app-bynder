@@ -21,7 +21,7 @@ const PLENUM_HUES = ["gray", "primary", "blue", "red", "rose", "green", "yellow"
 describe("dark mode", () => {
 	it("uses only colour classes Plenum defines, so they follow the mode", () => {
 		const offenders = files().flatMap((file) =>
-			[...read(file).matchAll(/\b(?:bg|text|border|border-b|border-r|ring|divide|outline)-([a-z]+)-(\d{2,3})(?:\/\d+)?\b/g)]
+			Array.from(read(file).matchAll(/\b(?:bg|text|border|border-b|border-r|ring|divide|outline)-([a-z]+)-(\d{2,3})(?:\/\d+)?\b/g))
 				.filter(([, hue]) => !PLENUM_HUES.includes(hue))
 				.map(([cls]) => `${file}: ${cls}`)
 		)
@@ -30,7 +30,7 @@ describe("dark mode", () => {
 
 	it("has no hex colours or fixed black text in the components", () => {
 		const offenders = files().flatMap((file) =>
-			[...read(file).matchAll(/#[0-9a-fA-F]{3,6}\b|\btext-black\b/g)].map(([m]) => `${file}: ${m}`)
+			Array.from(read(file).matchAll(/#[0-9a-fA-F]{3,6}\b|\btext-black\b/g)).map(([m]) => `${file}: ${m}`)
 		)
 		expect(offenders).toEqual([])
 	})
@@ -46,6 +46,10 @@ describe("dark mode", () => {
 
 	it("keeps Bynder's picker light, since Compact View has no dark look", () => {
 		expect(read("src/components/AssetSelector.tsx")).toMatch(/useAgilityAppSDK\(\{\s*applyTheme:\s*false/)
+	})
+
+	it("uses no dropdown menus in the field, since a menu can't open outside the field's iframe", () => {
+		for (const file of files()) expect(read(file), file).not.toMatch(/ButtonDropdown|ButtonDropDown/)
 	})
 
 	it("is on the App SDK that applies the theme and the Plenum that has a dark mode", () => {

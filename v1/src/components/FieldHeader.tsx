@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, ButtonDropdown } from "@agility/plenum-ui";
+import { Button } from "@agility/plenum-ui";
 
 interface Props {
   fieldConfig: {
@@ -22,31 +22,24 @@ const FieldHeader = ({
       {fieldConfig.readOnly !== true && (
         <div className="top-buttons">
           {attachment ? (
-            <ButtonDropdown
-              placement="bottom-end"
-              button={{
-                icon: "ViewGridIcon",
-                label: "Browse",
-                size: "sm",
-                onClick: () => handleSelect(),
-                actionType: "alternative",
-              }}
-              dropDown={{
-                id: "bynder-attachment-actions",
-                label: "Attachment actions",
-                items: [
-                  [
-                    {
-                      key: "remove",
-                      icon: { icon: "TrashIcon" },
-                      label: "Remove",
-                      isEmphasized: true,
-                      onClick: () => handleRemove(),
-                    },
-                  ],
-                ],
-              }}
-            />
+            // Two buttons, not a Browse dropdown: a field is an iframe sized to its content, so a dropdown's menu
+            // opens below the frame's edge and only adds scrollbars (PROD-3556, Plenum 2).
+            <div className="flex items-center gap-2">
+              <Button
+                icon="TrashIcon"
+                label="Remove"
+                size="sm"
+                onClick={() => handleRemove()}
+                actionType="alternative"
+              />
+              <Button
+                icon="ViewGridIcon"
+                label="Browse"
+                size="sm"
+                onClick={() => handleSelect()}
+                actionType="alternative"
+              />
+            </div>
           ) : (
             <Button
               icon="FolderDownloadIcon"
