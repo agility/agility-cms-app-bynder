@@ -26,14 +26,14 @@ const FieldHeader = ({
             // opens below the frame's edge and only adds scrollbars (PROD-3556, Plenum 2).
             <div className="flex items-center gap-2">
               <Button
-                icon="TrashIcon"
+                icon="IconTrash"
                 label="Remove"
                 size="sm"
                 onClick={() => handleRemove()}
                 actionType="alternative"
               />
               <Button
-                icon="ViewGridIcon"
+                icon="IconLayoutGrid"
                 label="Browse"
                 size="sm"
                 onClick={() => handleSelect()}
@@ -42,7 +42,7 @@ const FieldHeader = ({
             </div>
           ) : (
             <Button
-              icon="FolderDownloadIcon"
+              icon="IconFolderDown"
               label="Browse"
               size="sm"
               onClick={() => handleSelect()}

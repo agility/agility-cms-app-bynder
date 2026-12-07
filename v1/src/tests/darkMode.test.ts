@@ -52,6 +52,10 @@ describe("dark mode", () => {
 		for (const file of files()) expect(read(file), file).not.toMatch(/ButtonDropdown|ButtonDropDown/)
 	})
 
+	it("names Plenum icons by their Tabler names, since Plenum 2.8 draws no Heroicons", () => {
+		for (const file of files()) expect(read(file), file).not.toMatch(/icon[=:]\s*\{?\s*["'][A-Z][A-Za-z]+Icon["']/)
+	})
+
 	it("is on the App SDK that applies the theme and the Plenum that has a dark mode", () => {
 		const { dependencies } = JSON.parse(read("package.json"))
 		expect(dependencies["@agility/app-sdk"]).toBe("2.6.0")
