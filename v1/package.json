@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@agility/app-sdk": "2.6.0",
-    "@agility/plenum-ui": "2.8.1",
+    "@agility/plenum-ui": "2.8.2",
     "@bynder/compact-view": "^3.3.4",
     "@floating-ui/react": "^0.25.0",
     "@headlessui/react": "^2.1.0",
