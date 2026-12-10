@@ -1,6 +1,5 @@
 import React from "react";
-import { Button, ButtonDropDown } from "@agility/plenum-ui";
-import { IconChevronDown } from "@tabler/icons-react";
+import { Button } from "@agility/plenum-ui";
 
 interface Props {
   fieldConfig: {
@@ -23,40 +22,31 @@ const FieldHeader = ({
       {fieldConfig.readOnly !== true && (
         <div className="top-buttons">
           {attachment ? (
-            <ButtonDropDown
-              button={{
-                icon: "ViewGridIcon",
-                label: "Browse",
-                size: "sm",
-                onClick: () => handleSelect(),
-                type: "alternative",
-              }}
-              dropDown={{
-                IconElement: () => (
-                  <IconChevronDown
-                    className="h-5 w-5 text-purple-600"
-                    stroke={2}
-                  />
-                ),
-                items: [
-                  [
-                    {
-                      icon: "TrashIcon",
-                      label: "Remove",
-                      isEmphasized: true,
-                      onClick: () => handleRemove(),
-                    },
-                  ],
-                ],
-              }}
-            />
+            // Two buttons, not a Browse dropdown: a field is an iframe sized to its content, so a dropdown's menu
+            // opens below the frame's edge and only adds scrollbars (PROD-3556, Plenum 2).
+            <div className="flex items-center gap-2">
+              <Button
+                icon="IconTrash"
+                label="Remove"
+                size="sm"
+                onClick={() => handleRemove()}
+                actionType="alternative"
+              />
+              <Button
+                icon="IconLayoutGrid"
+                label="Browse"
+                size="sm"
+                onClick={() => handleSelect()}
+                actionType="alternative"
+              />
+            </div>
           ) : (
             <Button
-              icon="FolderDownloadIcon"
+              icon="IconFolderDown"
               label="Browse"
               size="sm"
               onClick={() => handleSelect()}
-              type="secondary"
+              actionType="secondary"
             />
           )}
         </div>

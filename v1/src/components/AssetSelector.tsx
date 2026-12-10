@@ -17,7 +17,11 @@ const assetFieldSelection = `
 `;
 
 export default function BynderAssetSelector() {
-  const { initializing, appInstallContext, modalProps } = useAgilityAppSDK();
+  // The picker is Bynder's own Compact View, which only has a light look, so this page stays light in the
+  // Manager App's dark mode instead of putting a dark page around a light widget (PROD-3556).
+  const { initializing, appInstallContext, modalProps } = useAgilityAppSDK({
+    applyTheme: false,
+  });
 
   const config = appInstallContext?.configuration;
 

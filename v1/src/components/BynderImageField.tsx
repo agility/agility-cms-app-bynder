@@ -72,10 +72,6 @@ export default function BynderImageField() {
           <div className="mt-2 flex w-full flex-row flex-wrap rounded border border-gray-300 bg-white">
             <div
               className={`relative flex h-[270px] xs:w-full sm:w-[275px]`}
-              style={{
-                background:
-                  "repeating-conic-gradient(#D9D9D9 0% 25%, transparent 0% 50%) 50% / 20px 20px",
-              }}
             >
               <div
                 className={
@@ -110,7 +106,7 @@ export default function BynderImageField() {
               ),
               buttonComponent: (
                 <Button
-                  type="alternative"
+                  actionType="alternative"
                   onClick={() => selectImage()}
                   label="Browse"
                 />

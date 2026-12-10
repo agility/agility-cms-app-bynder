@@ -36,7 +36,7 @@ const Metadata = ({
           placeholder="Enter alt text"
           className="form-control agility-attachment-alt"
           value={attachment?.alt || attachment?.name || ""}
-          onChange={(val) => handleAltTextChange(val)}
+          handleChange={(val) => handleAltTextChange(val)}
           isReadonly={isReadonly}
         />
       )}
@@ -51,7 +51,7 @@ const Metadata = ({
         className={"border-b-0 border-b-transparent"}
         value={
           <a
-            className="block break-all text-purple-600 line-clamp-1 hover:underline"
+            className="block break-all text-primary-600 line-clamp-1 hover:underline"
             href={assetUrl || undefined}
             target="_blank"
             rel="noreferrer"

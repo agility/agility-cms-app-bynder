@@ -1,5 +1,5 @@
 import "./globals.css";
-import "@agility/plenum-ui/lib/tailwind.css";
+import "@agility/plenum-ui/dist/tailwind.css";
 import classNames from "classnames";
 import { Mulish } from "next/font/google";
 
@@ -17,7 +17,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full">
-      <body className={classNames(mulish.className, "h-full text-black")}>
+      <body className={classNames(mulish.className, "h-full text-gray-900")}>
         {children}
       </body>
     </html>
